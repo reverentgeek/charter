@@ -202,8 +202,8 @@ importers:
         specifier: ^10.16.0
         version: 10.16.0
       eslint-config-reverentgeek:
-        specifier: ^7.2.4
-        version: 7.2.4(eslint@10.16.0)
+        specifier: ^7.2.5
+        version: 7.2.5(eslint@10.16.0)
 
 packages:
 
@@ -457,8 +457,8 @@ packages:
     resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
     engines: {node: '>=20'}
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
 
   debug@4.4.3:
@@ -501,8 +501,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-reverentgeek@7.2.4:
-    resolution: {integrity: sha512-kDf/jSD6BHAK8t6jYVV2pq/ULKSBMxqE3SgUdGuJ1KuhxyE2bFJnblHlbqatMN9zeGdQUMOmiVQkDPAC1Sj2Tg==}
+  eslint-config-reverentgeek@7.2.5:
+    resolution: {integrity: sha512-qxM1ckgmn7xcNqU8rkoxOv1E/vFFtCSupTCMidtS1ueI7VX0MDUdpEC5N8j9stHBqtckp/SrO9F3qepyPPRVZg==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       eslint: '>=10.0.0'
@@ -1074,7 +1074,7 @@ snapshots:
       strip-ansi: 7.2.0
       wrap-ansi: 9.0.2
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.1:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -1107,7 +1107,7 @@ snapshots:
       eslint: 10.16.0
       semver: 7.8.6
 
-  eslint-config-reverentgeek@7.2.4(eslint@10.16.0):
+  eslint-config-reverentgeek@7.2.5(eslint@10.16.0):
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.16.0)
       '@stylistic/eslint-plugin': 6.0.1(eslint@10.16.0)
@@ -1163,7 +1163,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.11
       ajv: 6.15.0
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       debug: 4.4.3
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2

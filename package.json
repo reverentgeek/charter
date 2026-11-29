@@ -32,8 +32,8 @@
 		"yargs": "^18.2.0"
 	},
 	"devDependencies": {
-		"eslint": "^10.15.0",
-		"eslint-config-reverentgeek": "^7.2.3"
+		"eslint": "^10.16.0",
+		"eslint-config-reverentgeek": "^7.2.4"
 	},
 	"bin": {
 		"chord-charter": "./bin/index.js"

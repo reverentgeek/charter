@@ -27,7 +27,7 @@
 	"license": "MIT",
 	"dependencies": {
 		"handlebars": "^4.7.10",
-		"puppeteer": "26",
+		"puppeteer": "^26.0.0",
 		"sass": "^1.108.2",
 		"yargs": "^18.2.0"
 	},

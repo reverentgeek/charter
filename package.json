@@ -29,7 +29,7 @@
 		"handlebars": "^4.7.10",
 		"puppeteer": "^26.0.0",
 		"sass": "^1.108.2",
-		"yargs": "^18.2.0"
+		"yargs": "^18.2.1"
 	},
 	"devDependencies": {
 		"eslint": "^10.16.0",

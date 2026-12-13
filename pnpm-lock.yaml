@@ -205,8 +205,8 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0
       eslint-config-reverentgeek:
-        specifier: ^7.2.7
-        version: 7.2.7(eslint@10.17.0)
+        specifier: ^7.2.8
+        version: 7.2.8(eslint@10.17.0)
 
 packages:
 
@@ -501,8 +501,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-reverentgeek@7.2.7:
-    resolution: {integrity: sha512-GMYpgy2iUppjPyGxc0woOd+x91vkZPQgeoxdeha9yE2tpv2hI3tRh2HKBqwrZstp+AmI3s+0rtdGiW7N8Fk2HA==}
+  eslint-config-reverentgeek@7.2.8:
+    resolution: {integrity: sha512-zWl4Sfgvjr7gQ9QfHXrc0vBiYj5VI/fEhzBW1df1VXbIlpkmJakRhhmEEyu8wIQM3a3lCJBg7oMx8/mfWZ6BHA==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       eslint: '>=10.0.0'
@@ -1101,7 +1101,7 @@ snapshots:
       eslint: 10.17.0
       semver: 7.8.6
 
-  eslint-config-reverentgeek@7.2.7(eslint@10.17.0):
+  eslint-config-reverentgeek@7.2.8(eslint@10.17.0):
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0)
       '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0)

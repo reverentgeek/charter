@@ -33,7 +33,7 @@
 	},
 	"devDependencies": {
 		"eslint": "^10.17.0",
-		"eslint-config-reverentgeek": "^7.2.7"
+		"eslint-config-reverentgeek": "^7.2.8"
 	},
 	"bin": {
 		"chord-charter": "./bin/index.js"

@@ -113,7 +113,7 @@ Combine it with `-t` to change the key printed at the top; the numbers stay the 
 |`--temp`|Specify path to an existing folder for generating intermediate files. Defaults to a folder in the system temp directory that is removed when finished. Ignored when using `--html`.|
 |`--html`|Save as HTML instead of PDF|
 |`--columns`|Use two-column format (doesn't work well with all charts)|
-|`--justify`|Spread each line's words across the page (or column), up to a few spaces between words, so the chords have room to breathe|
+|`--space-chords`|Add spaces to the lyrics wherever a chord is wider than the words under it, so chords don't bump into each other. Your chart file isn't changed.|
 |`-n`, `--numbers`|Write the chords as Nashville numbers|
 |`-t`, `--transpose`|Transpose by a number of half steps (like `2` or `-3`) or to a key (like `A` or `Bb`)|
 
@@ -151,7 +151,7 @@ Open the files in the `build` folder with your browser to take a look. For the t
 
 ## Running the web app
 
-There's also a browser version: paste or open a ChordPro file, see the chart as you type, then print it, save it as a PDF from the print dialog, or download it as a single HTML file. Everything happens in the browser, so charts are never uploaded anywhere. If you paste or open a "chords over text" chart (chords on their own line above the lyrics), it's converted to ChordPro for you. Use the **Transpose** buttons above the preview to move the chart up or down a half step at a time, and turn on **Numbers** to see it as a Nashville number chart. Printing and downloading use what you see in the preview, and your ChordPro text stays as you wrote it.
+There's also a browser version: paste or open a ChordPro file, see the chart as you type, then print it, save it as a PDF from the print dialog, or download it as a single HTML file. Everything happens in the browser, so charts are never uploaded anywhere. If you paste or open a "chords over text" chart (chords on their own line above the lyrics), it's converted to ChordPro for you. Use the **Transpose** buttons above the preview to move the chart up or down a half step at a time, and turn on **Numbers** to see it as a Nashville number chart. If chords bump into each other, click **Space chords** to add spaces to the lyrics wherever a chord is wider than the words under it (Undo in the editor takes it back). Printing and downloading use what you see in the preview, and apart from Space chords, your ChordPro text stays as you wrote it.
 
 ```sh
 pnpm run build:web

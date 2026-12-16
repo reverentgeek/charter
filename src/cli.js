@@ -7,6 +7,7 @@ import { render } from "./html.js";
 import { parse } from "./chordpro.js";
 import { renderPdf } from "./pdf.js";
 import { parseTranspose, toNumbers, transpose } from "./transpose.js";
+import { spaceChords } from "./chordSpacing.js";
 
 const __dirname = import.meta.dirname;
 
@@ -102,7 +103,7 @@ async function validate( config ) {
 		isHtml,
 		isPdf,
 		columns: !!config.columns,
-		justify: !!config.justify,
+		spaceChords: !!config.spaceChords,
 		numbers: !!config.numbers,
 		transposeBy
 	};
@@ -129,16 +130,16 @@ async function renderAssets( buildFolder ) {
 	await renderSass( assetsFolder, "tablestyles.scss", "tablestyles.css" );
 }
 
-async function saveChordProFileAsHtml( src, dst, { columns, justify, numbers, transposeBy } ) {
+async function saveChordProFileAsHtml( src, dst, { columns, numbers, spaceChords: spaced, transposeBy } ) {
 	const text = await fs.readFile( src, "utf8" );
-	let chart = parse( text );
+	let chart = parse( spaced ? spaceChords( text ) : text );
 	if ( transposeBy ) {
 		chart = transpose( chart, transposeBy );
 	}
 	if ( numbers ) {
 		chart = toNumbers( chart );
 	}
-	const chartHtml = await render( chart, { columns, justify } );
+	const chartHtml = await render( chart, { columns } );
 	await fs.writeFile( dst, chartHtml, { encoding: "utf8" } );
 }
 

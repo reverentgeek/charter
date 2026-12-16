@@ -119,25 +119,6 @@ $font-family: Verdana, Arial, Helvetica, sans-serif;
 	padding-top: .2em;
 }
 
-// Justified: the spare room on a line is shared out between its words, up to a few spaces per gap,
-// so a line reaches across the page (or column) without a short line being pulled apart.
-.charter-justify .charter-song-line {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	width: 100%;
-	box-sizing: border-box;
-}
-
-.charter-gap {
-	flex: 1 1 .4em;
-	max-width: 2.5em;
-}
-
-.charter-word {
-	white-space: pre;
-}
-
 .charter-chord-wrapper {
 	display: inline-block;
 	position: relative;

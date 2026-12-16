@@ -27,6 +27,7 @@
 				<input type="file" id="file" accept=".cho,.chordpro,.crd,.pro,.txt,text/plain" hidden>
 				<button type="button" id="sample">Load sample</button>
 				<button type="button" id="clear">Clear</button>
+				<button type="button" id="space-chords" title="Add spaces to the lyrics so chords don't bump into each other">Space chords</button>
 			</div>
 			<div class="editor">
 				<form id="metadata" class="metadata" autocomplete="off">
@@ -45,7 +46,6 @@
 		<section class="pane" id="preview-pane">
 			<div class="toolbar">
 				<label class="toggle"><input type="checkbox" id="columns"> Two columns</label>
-				<label class="toggle" title="Spread each line's words across the page"><input type="checkbox" id="justify"> Justify</label>
 				<label class="toggle"><input type="checkbox" id="numbers"> Numbers</label>
 				<div class="transpose" role="group" aria-labelledby="transpose-label">
 					<span id="transpose-label">Transpose</span>

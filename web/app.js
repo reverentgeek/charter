@@ -3,6 +3,7 @@ import { parse } from "./lib/chordpro.js";
 import { render } from "./lib/html.js";
 import { setMetadata, metadataFields } from "./lib/metadata.js";
 import { isChordsOverText, toChordPro } from "./lib/chordsOverText.js";
+import { spaceChords } from "./lib/chordSpacing.js";
 import { findKey, toNumbers, transpose, transposeKey } from "./lib/transpose.js";
 
 const source = document.querySelector( "#source" );
@@ -14,7 +15,6 @@ const editorPane = document.querySelector( "#editor-pane" );
 const fileInput = document.querySelector( "#file" );
 const columnsToggle = document.querySelector( "#columns" );
 const numbersToggle = document.querySelector( "#numbers" );
-const justifyToggle = document.querySelector( "#justify" );
 const printButton = document.querySelector( "#print" );
 const downloadButton = document.querySelector( "#download" );
 const transposeDown = document.querySelector( "#transpose-down" );
@@ -64,7 +64,7 @@ function syncTranspose( chart ) {
 // Transposing moves the key, so it comes before numbers; the numbers themselves stay the same in any key.
 function renderChart( chart, options = {} ) {
 	const transposed = transpose( chart, transposeSteps );
-	return render( numbersToggle.checked ? toNumbers( transposed ) : transposed, { columns: columnsToggle.checked, justify: justifyToggle.checked, ...options } );
+	return render( numbersToggle.checked ? toNumbers( transposed ) : transposed, { columns: columnsToggle.checked, ...options } );
 }
 
 function update() {
@@ -170,12 +170,27 @@ metadataForm.addEventListener( "input", ( e ) => {
 	source.scrollTop = scrollTop;
 	scheduleUpdate();
 } );
+// Spacing rewrites the text the way typing would, so Undo in the editor takes it back.
+document.querySelector( "#space-chords" ).addEventListener( "click", () => {
+	const spaced = spaceChords( source.value );
+	if ( spaced === source.value ) {
+		return;
+	}
+	const scrollTop = source.scrollTop;
+	source.focus();
+	source.select();
+	if ( !document.execCommand( "insertText", false, spaced ) ) {
+		source.value = spaced;
+		source.dispatchEvent( new Event( "input" ) );
+	}
+	source.setSelectionRange( 0, 0 );
+	source.scrollTop = scrollTop;
+} );
 // Once a field is left, show it the way the chart reads it (trimmed, blank artist lines dropped).
 metadataForm.addEventListener( "change", update );
 metadataForm.addEventListener( "submit", e => e.preventDefault() );
 columnsToggle.addEventListener( "change", update );
 numbersToggle.addEventListener( "change", update );
-justifyToggle.addEventListener( "change", update );
 function shiftKey( steps ) {
 	transposeSteps = Math.max( -maxSteps, Math.min( maxSteps, transposeSteps + steps ) );
 	update();

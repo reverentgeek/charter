@@ -97,17 +97,64 @@ export function formatChord( chord ) {
 	return `${ prefix }${ result }${ suffix }`;
 }
 
-function renderLyricLine( body, lyric, chord, direction ) {
+// pad leaves room after a chord with no lyric; a justified line spaces its words itself
+function renderLyricLine( body, lyric, chord, direction, pad = true ) {
 	if ( chord ) {
 		body.push( `<span class="charter-chord-wrapper"><span class="charter-chord">${ formatChord( chord ) }</span>` );
 		body.push( `<span class="charter-chord-lyric">${ lyric.length > 0 ? escapeHtml( lyric ) : " " }</span>` );
 		body.push( "</span>" );
-		if ( lyric.trim() === "" ) body.push( "    " );
+		if ( pad && lyric.trim() === "" ) body.push( "    " );
 	} else if ( direction ) {
 		body.push( `<span class="charter-direction-wrapper"><span class="charter-direction">${ escapeHtml( direction ) }</span></span>` );
 	} else {
 		body.push( escapeHtml( lyric ) );
 	}
+}
+
+// Splits a line into its words, each word keeping the chords that sit on it, so a justified line spreads out
+// between words and never inside one. A chord over a space, or with no lyric, stands alone.
+export function justifiedWords( chords, lyrics, directions ) {
+	const words = [];
+	let word = null;
+	for ( let j = 0; j < chords.length; j++ ) {
+		if ( directions[j] ) {
+			words.push( [ { direction: directions[j] } ] );
+			word = null;
+		}
+		let chord = chords[j];
+		for ( const part of lyrics[j].split( /(\s+)/ ).filter( p => p !== "" ) ) {
+			if ( part.trim() === "" ) {
+				if ( chord ) {
+					words.push( [ { chord, lyric: "" } ] );
+					chord = "";
+				}
+				word = null;
+				continue;
+			}
+			if ( !word ) {
+				word = [];
+				words.push( word );
+			}
+			word.push( { chord, lyric: part } );
+			chord = "";
+		}
+		if ( chord ) {
+			words.push( [ { chord, lyric: "" } ] );
+			word = null;
+		}
+	}
+	return words;
+}
+
+function renderJustifiedLine( body, chords, lyrics, directions ) {
+	justifiedWords( chords, lyrics, directions ).forEach( ( word, index ) => {
+		if ( index > 0 ) {
+			body.push( "<span class=\"charter-gap\"></span>" );
+		}
+		body.push( "<span class=\"charter-word\">" );
+		word.forEach( piece => renderLyricLine( body, piece.lyric ?? "", piece.chord ?? "", piece.direction ?? "", false ) );
+		body.push( "</span>" );
+	} );
 }
 
 export function totalLines( sections ) {
@@ -129,12 +176,13 @@ export function getColumnBreak( sections ) {
 }
 
 // options.css inlines a stylesheet instead of linking ./assets/styles.css
+// options.justify spreads each line's words across the width of the page (or column)
 export function render( chart, options = {} ) {
-	const { columns = false, css = "" } = options;
+	const { columns = false, justify = false, css = "" } = options;
 	const columnBreak = columns ? getColumnBreak( chart.sections ) : 0;
 	const body = [];
 	if ( chart.sections.length > 0 ) {
-		body.push( "<pre class=\"charter-song-body\">" );
+		body.push( `<pre class="charter-song-body${ justify ? " charter-justify" : "" }">` );
 		chart.sections.forEach( ( section, index ) => {
 			if ( columnBreak > 0 && index === 0 ) {
 				body.push( "<span class=\"charter-column left-column\">" );
@@ -149,8 +197,12 @@ export function render( chart, options = {} ) {
 			for ( let i = 0; i < section.chords.length; i++ ) {
 				if ( i > 0 ) body.push( "\n" );
 				body.push( "<span class=\"charter-song-line\">" );
-				for ( let j = 0; j < section.chords[i].length; j++ ) {
-					renderLyricLine( body, section.lyrics[i][j], section.chords[i][j], section.directions[i][j] );
+				if ( justify ) {
+					renderJustifiedLine( body, section.chords[i], section.lyrics[i], section.directions[i] );
+				} else {
+					for ( let j = 0; j < section.chords[i].length; j++ ) {
+						renderLyricLine( body, section.lyrics[i][j], section.chords[i][j], section.directions[i][j] );
+					}
 				}
 				body.push( "</span>" ); // charter-song-line
 			}

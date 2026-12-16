@@ -113,6 +113,7 @@ Combine it with `-t` to change the key printed at the top; the numbers stay the 
 |`--temp`|Specify path to an existing folder for generating intermediate files. Defaults to a folder in the system temp directory that is removed when finished. Ignored when using `--html`.|
 |`--html`|Save as HTML instead of PDF|
 |`--columns`|Use two-column format (doesn't work well with all charts)|
+|`--justify`|Spread each line's words across the page (or column), up to a few spaces between words, so the chords have room to breathe|
 |`-n`, `--numbers`|Write the chords as Nashville numbers|
 |`-t`, `--transpose`|Transpose by a number of half steps (like `2` or `-3`) or to a key (like `A` or `Bb`)|
 

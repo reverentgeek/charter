@@ -102,6 +102,7 @@ async function validate( config ) {
 		isHtml,
 		isPdf,
 		columns: !!config.columns,
+		justify: !!config.justify,
 		numbers: !!config.numbers,
 		transposeBy
 	};
@@ -128,7 +129,7 @@ async function renderAssets( buildFolder ) {
 	await renderSass( assetsFolder, "tablestyles.scss", "tablestyles.css" );
 }
 
-async function saveChordProFileAsHtml( src, dst, { columns, numbers, transposeBy } ) {
+async function saveChordProFileAsHtml( src, dst, { columns, justify, numbers, transposeBy } ) {
 	const text = await fs.readFile( src, "utf8" );
 	let chart = parse( text );
 	if ( transposeBy ) {
@@ -137,7 +138,7 @@ async function saveChordProFileAsHtml( src, dst, { columns, numbers, transposeBy
 	if ( numbers ) {
 		chart = toNumbers( chart );
 	}
-	const chartHtml = await render( chart, { columns } );
+	const chartHtml = await render( chart, { columns, justify } );
 	await fs.writeFile( dst, chartHtml, { encoding: "utf8" } );
 }
 

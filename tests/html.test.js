@@ -192,6 +192,40 @@ describe( "html tests", () => {
 		} );
 	} );
 
+	describe( "justify", () => {
+		const words = ( text ) => {
+			const line = chordpro.parse( text ).sections[0];
+			return html.justifiedWords( line.chords[0], line.lyrics[0], line.directions[0] );
+		};
+
+		it( "keeps a chord inside a word with that word", () => {
+			assert.deepEqual( words( "O [F]holy Sa[C7]viors" ), [
+				[ { chord: "", lyric: "O" } ],
+				[ { chord: "F", lyric: "holy" } ],
+				[ { chord: "", lyric: "Sa" }, { chord: "C7", lyric: "viors" } ]
+			] );
+		} );
+
+		it( "stands a chord with no lyric under it on its own", () => {
+			assert.deepEqual( words( "His [G/F]   and [C]" ), [
+				[ { chord: "", lyric: "His" } ],
+				[ { chord: "G/F", lyric: "" } ],
+				[ { chord: "", lyric: "and" } ],
+				[ { chord: "C", lyric: "" } ]
+			] );
+		} );
+
+		it( "spreads the words of each line only when asked", async () => {
+			const chart = chordpro.parse( "{title: Song}\n[G]Amazing [D]grace" );
+			const plain = await html.render( chart );
+			const justified = await html.render( chart, { justify: true } );
+			assert.ok( !plain.includes( "charter-justify" ) && !plain.includes( "charter-word" ) );
+			assert.ok( justified.includes( "<pre class=\"charter-song-body charter-justify\">" ) );
+			assert.equal( justified.match( /class="charter-word"/g ).length, 2 );
+			assert.equal( justified.match( /class="charter-gap"/g ).length, 1 );
+		} );
+	} );
+
 	it( "renders an untitled section without an empty section title", async () => {
 		const chart = chordpro.parse( "[G]Line one\nLine two" );
 		const res = await html.render( chart );

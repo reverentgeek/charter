@@ -14,6 +14,7 @@ const editorPane = document.querySelector( "#editor-pane" );
 const fileInput = document.querySelector( "#file" );
 const columnsToggle = document.querySelector( "#columns" );
 const numbersToggle = document.querySelector( "#numbers" );
+const justifyToggle = document.querySelector( "#justify" );
 const printButton = document.querySelector( "#print" );
 const downloadButton = document.querySelector( "#download" );
 const transposeDown = document.querySelector( "#transpose-down" );
@@ -63,7 +64,7 @@ function syncTranspose( chart ) {
 // Transposing moves the key, so it comes before numbers; the numbers themselves stay the same in any key.
 function renderChart( chart, options = {} ) {
 	const transposed = transpose( chart, transposeSteps );
-	return render( numbersToggle.checked ? toNumbers( transposed ) : transposed, { columns: columnsToggle.checked, ...options } );
+	return render( numbersToggle.checked ? toNumbers( transposed ) : transposed, { columns: columnsToggle.checked, justify: justifyToggle.checked, ...options } );
 }
 
 function update() {
@@ -174,6 +175,7 @@ metadataForm.addEventListener( "change", update );
 metadataForm.addEventListener( "submit", e => e.preventDefault() );
 columnsToggle.addEventListener( "change", update );
 numbersToggle.addEventListener( "change", update );
+justifyToggle.addEventListener( "change", update );
 function shiftKey( steps ) {
 	transposeSteps = Math.max( -maxSteps, Math.min( maxSteps, transposeSteps + steps ) );
 	update();

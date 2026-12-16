@@ -1,9 +1,11 @@
-const chordPattern = /^\(?[A-G][#b♯♭]?(?:maj|min|dim|aug|sus|add|no|M|m|\+|-|°|ø|[#b♯♭]?\d+|\(|\))*(?:\/[A-G][#b♯♭]?)?\)?$/;
+const chordPattern = /^\(?[A-G][#b♯♭]?(?:maj|ma|min|dim|aug|sus|add|no|M|m|\+|-|°|ø|[#b♯♭]?\d+|\(|\))*(?:\/[A-G][#b♯♭]?)?\)?$/;
 // Things that sit on a chord line without being chords: bar lines, repeats, N.C., x2
 const fillerPattern = /^(?::?\|+:?|[-–/%]|\*+|N\.?C\.?|\(?x\d+\)?|\(?\d+x\)?)$/i;
 const tokenPattern = /:?\|+:?|[^\s|]+/g;
 const rulerPattern = /^[-=_*~#]{3,}$/;
 const sectionPattern = /^\[([^\]]+)\]$/;
+// A heading on its own line without brackets, such as "Verse 1", "Chorus:" or "Pre-Chorus 2"
+const bareSectionPattern = /^((?:intro|verse|pre[- ]?chorus|chorus|post[- ]?chorus|refrain|bridge|breakdown|break|tag|hook|solo|interlude|instrumental|turnaround|vamp|ending|outro|coda)(?:\s*\d+)?(?:\s*\(?x\d+\)?)?)\s*:?$/i;
 const labelPattern = /^([A-Za-z][A-Za-z ]*?)\s*:\s*(.+)$/;
 const titleDashPattern = /^(.+?)\s+[-–—]\s+(.+)$/;
 const titleByPattern = /^(.+?)\s+(?:chords|tabs?)\s+by\s+(.+)$/i;
@@ -49,8 +51,13 @@ export function isChordLine( line ) {
 	return chords.length > 0 && tokens.every( t => chords.includes( t ) || fillerPattern.test( t.text ) );
 }
 
+function sectionName( line ) {
+	const trimmed = line.trim();
+	return ( trimmed.match( sectionPattern ) ?? trimmed.match( bareSectionPattern ) )?.[1].trim();
+}
+
 function isSection( line ) {
-	return sectionPattern.test( line.trim() );
+	return sectionName( line ) !== undefined;
 }
 
 // A line of counts or strumming marks ("1 + 2 +") under a chord line is not a lyric.
@@ -148,12 +155,12 @@ export function toChordPro( text ) {
 	const out = convertHeader( lines.slice( 0, start ) );
 	for ( let i = start; i < lines.length; i++ ) {
 		const trimmed = lines[i].trim();
-		const section = trimmed.match( sectionPattern );
+		const section = sectionName( trimmed );
 		if ( rulerPattern.test( trimmed ) ) {
 			continue;
 		}
 		if ( section ) {
-			out.push( `{section: ${ section[1].trim() }}` );
+			out.push( `{section: ${ section }}` );
 		} else if ( isChordLine( lines[i] ) ) {
 			const tokens = getTokens( lines[i] );
 			if ( i + 1 < lines.length && isLyricLine( lines[i + 1] ) ) {

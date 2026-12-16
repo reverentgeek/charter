@@ -15,6 +15,7 @@ describe( "chords over text tests", () => {
 		assert.ok( isChordLine( "    F#m                                A" ) );
 		assert.ok( isChordLine( "| F#m | D E | F#m | D E |" ) );
 		assert.ok( isChordLine( "Cmaj7  G7sus4  Bb/D  A7(b9)  N.C.  x2" ) );
+		assert.ok( isChordLine( "   C    C/Bb      F/A   Bbma7    F/C" ) );
 		assert.ok( !isChordLine( "The drinking dens are spilling out" ) );
 		assert.ok( !isChordLine( "A day in the life" ) );
 		assert.ok( !isChordLine( "                    1 + 2 +" ) );
@@ -47,6 +48,15 @@ describe( "chords over text tests", () => {
 		const res = toChordPro( "     F#m        | D E |\nIt's what it is\n               F#m        | D E |\nThat's what it is, now" );
 		assert.equal( res, "It's [F#m]what it is [|] [D] [E] [|]\nThat's what it [F#m]is, now [|] [D] [E] [|]" );
 		assert.deepEqual( parse( res ).sections[0].chords[0], [ "", "F#m", "|", "D", "E", "|" ] );
+	} );
+
+	it( "reads section headings without brackets", () => {
+		const res = toChordPro( "Verse 1\n\nG   D\nWords\n\nPre-Chorus 2:\nG\nMore\n\nChorus (x2)\nC\nSing" );
+		assert.equal( res, "{section: Verse 1}\n\n[G]Word[D]s\n\n{section: Pre-Chorus 2}\n[G]More\n\n{section: Chorus (x2)}\n[C]Sing" );
+		const chart = parse( res );
+		assert.equal( chart.title, "" );
+		assert.deepEqual( chart.sections.map( s => s.title ), [ "Verse 1", "Pre-Chorus 2", "Chorus (x2)" ] );
+		assert.equal( toChordPro( "G\nChorus of angels sing\nD\nWords" ), "[G]Chorus of angels sing\n[D]Words" );
 	} );
 
 	it( "keeps chord lines that have no lyric", () => {

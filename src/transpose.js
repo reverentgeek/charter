@@ -15,7 +15,7 @@ const awkwardNotes = [ "E#", "B#", "Cb", "Fb" ];
 
 // A note name at the start of a chord, or after a slash, an opening parenthesis, or a space
 const notePattern = /(^|[\s/(])([A-G])([#♯b♭]?)/g;
-const qualityWords = /maj|min|dim|aug|sus|add|alt|no|m|M|o/g;
+const qualityWords = /maj|ma|min|dim|aug|sus|add|alt|no|m|M|o/g;
 const qualitySymbols = /^[\d#♯b♭+°ø^()\-.,Δ/]*$/;
 const keyPattern = /^([A-G])([#♯b♭]?)(.*)$/;
 
@@ -57,7 +57,7 @@ function chordQuality( quality ) {
 	if ( /^(sus|5|2(?!\d)|4|\(4\))/.test( quality ) || quality.includes( "no3" ) ) {
 		return "any";
 	}
-	return /^(m(?!aj)|min|-)/.test( quality ) ? "min" : "maj";
+	return /^(m(?!a(?!dd))|min|-)/.test( quality ) ? "min" : "maj";
 }
 
 // Every lettered chord in the chart, in order, as { pitch, name, quality }. A slash chord counts as its upper chord.

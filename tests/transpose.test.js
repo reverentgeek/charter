@@ -72,6 +72,7 @@ describe( "transpose tests", () => {
 		assert.equal( transposeChord( "G2(no3)", C, D ), "A2(no3)" );
 		assert.equal( transposeChord( "Ebm7b5", C, D ), "Fm7b5" );
 		assert.equal( transposeChord( "Cmaj7", C, D ), "Dmaj7" );
+		assert.equal( transposeChord( "Cma7", C, D ), "Dma7" );
 		assert.equal( transposeChord( "(G ... D/F#)", C, D ), "(A ... E/G#)" );
 	} );
 
@@ -117,6 +118,8 @@ describe( "transpose tests", () => {
 			[ "vi-IV-I-V reads as the major key", [ "Em", "C", "G", "D", "Em", "C", "G", "D" ], "G" ],
 			[ "I-V-vi-IV", [ "D", "A", "Bm", "G", "D", "A", "Bm", "G" ], "D" ],
 			[ "I-IV-V", [ "G", "C", "D", "G" ], "G" ],
+			[ "a ma7 chord is major", [ "Fma7", "Bbma7", "C7", "Fma7" ], "F" ],
+			[ "an madd9 chord is minor", [ "Amadd9", "Dm", "E7", "Amadd9" ], "Am" ],
 			[ "I-IV-V with a seventh", [ "E", "A", "B7", "E", "C#m", "A", "B", "E" ], "E" ],
 			[ "a minor key with a major V", [ "Am", "Dm", "E7", "Am" ], "Am" ],
 			[ "a minor progression that ends on the tonic", [ "Am", "F", "C", "G", "Am", "F", "C", "G", "Am" ], "Am" ],
@@ -154,6 +157,7 @@ describe( "transpose tests", () => {
 			const C = parseKey( "C" );
 			assert.equal( chordToNumbers( "Em7", G ), "6m7" );
 			assert.equal( chordToNumbers( "Cmaj7", G ), "4maj7" );
+			assert.equal( chordToNumbers( "Cma7", G ), "4ma7" );
 			assert.equal( chordToNumbers( "Dsus", G ), "5sus" );
 			assert.equal( chordToNumbers( "F2", C ), "42" );
 			assert.equal( chordToNumbers( "G(4)", C ), "5(4)" );

@@ -28,7 +28,7 @@
 	"dependencies": {
 		"handlebars": "^4.7.10",
 		"puppeteer": "^26.3.0",
-		"sass": "^2.2.0",
+		"sass": "^2.3.0",
 		"yargs": "^18.2.1"
 	},
 	"devDependencies": {

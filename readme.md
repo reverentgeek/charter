@@ -119,35 +119,13 @@ Combine it with `-t` to change the key printed at the top; the numbers stay the 
 
 ## Working from the source folder
 
-Don't want to install the CLI? No problem. You can drop your charts into the project and run everything with `pnpm`.
-
-> **Note:** These commands empty the `build` and `pdf` folders before generating new files. If there's a PDF in there you want to keep, move it somewhere safe first!
-
-### Convert your charts to PDF
-
-Put your `.chordpro` or `.cho` files in the `charts` folder and run:
+Don't want to install the CLI? No problem. You can run it straight from the source folder with `node bin/index.js`, and it takes all the same options. For example, put your `.chordpro` or `.cho` files in the `charts` folder and run:
 
 ```sh
-pnpm start
+node bin/index.js -f charts
 ```
 
-You'll find the HTML files in the `build` folder and the PDFs in the `pdf` folder.
-
-For the two-column format, run this instead:
-
-```sh
-pnpm run convert:columns
-```
-
-### Preview your charts as HTML
-
-If you only want the HTML (handy when you're tweaking a chart and don't need a PDF every time), put your `.chordpro` or `.cho` files in the `charts` folder and run:
-
-```sh
-pnpm run build
-```
-
-Open the files in the `build` folder with your browser to take a look. For the two-column format, run `pnpm run build:columns` instead.
+The PDFs are saved next to your charts. Add `-o` with an existing folder to save them somewhere else, `--html` to get HTML instead of PDFs, or `--columns` for the two-column format.
 
 ## Running the web app
 
